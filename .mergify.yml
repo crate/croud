@@ -9,15 +9,15 @@ queue_rules:
     queue_conditions:
       - label=ready-to-merge
       - '#approved-reviews-by>=1'
-      - status-success~=Code style checks and static analysis with Python
-      - status-success~=Tests with Python
-      - status-success~=Build docs on ubuntu-latest
-      - status-success~=Build docs on macos-latest
-      - status-success~=docs/readthedocs.org
+      - check-success~=Code style checks and static analysis with Python
+      - check-success~=Tests with Python
+      - check-success~=Build docs on ubuntu-latest
+      - check-success~=Build docs on macos-latest
+      - check-success~=docs/readthedocs.org
     merge_conditions:
-      - status-success~=Code style checks and static analysis with Python
-      - status-success~=Tests with Python
-      - status-success~=Build docs on ubuntu-latest
-      - status-success~=Build docs on macos-latest
-      - status-success~=docs/readthedocs.org
+      - check-success~=Code style checks and static analysis with Python
+      - check-success~=Tests with Python
+      - check-success~=Build docs on ubuntu-latest
+      - check-success~=Build docs on macos-latest
+      - check-success~=docs/readthedocs.org
     merge_method: merge
