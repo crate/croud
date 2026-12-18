@@ -7,6 +7,8 @@ Unreleased
 
 - Dropped support for Python 3.9.
 
+- Added support for Python 3.14 and 3.15.
+
 - Added ``--master-product-name`` option to ``clusters deploy`` for attaching
   dedicated master nodes (e.g. ``master_cr2``) to a cluster at deploy time.
 
