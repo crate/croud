@@ -10,7 +10,7 @@ Setup
 Pip
 ---
 
-Python >= 3.9 is required. Run ``croud`` within a virtual python environment::
+Python >= 3.10 is required. Run ``croud`` within a virtual python environment::
 
     python -m venv env
     source env/bin/activate
@@ -160,7 +160,7 @@ The documentation is written using `Sphinx`_ and `ReStructuredText`_.
 Working on the documentation
 ----------------------------
 
-Python 3.9 or higher is required.
+Python 3.10 or higher is required.
 
 Change into the ``docs`` directory:
 
