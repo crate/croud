@@ -20,8 +20,9 @@
 # type: ignore
 
 import io
+import sys
 
-from croud.tools.spinner import _create_halo
+from croud.tools.spinner import HALO, _create_halo
 
 
 class TtyStream(io.StringIO):
@@ -35,3 +36,23 @@ def test_spinner_disabled_for_non_tty_stream():
 
 def test_spinner_enabled_for_tty_stream():
     assert _create_halo(TtyStream()).enabled is True
+
+
+def test_spinner_accepts_missing_stream():
+    halo = _create_halo(None)
+    assert halo.enabled is False
+    halo.stop()
+
+
+def test_spinner_resolves_tty_state_at_start(monkeypatch):
+    monkeypatch.setattr(sys, "stderr", io.StringIO())
+    with HALO as halo:
+        assert halo.enabled is False
+
+    monkeypatch.setattr(sys, "stderr", TtyStream())
+    with HALO as halo:
+        assert halo.enabled is True
+
+
+def test_spinner_stop_without_start_is_noop():
+    HALO.stop()
