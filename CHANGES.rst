@@ -16,6 +16,9 @@ Unreleased
 
 - Added support for DynamoDB data jobs.
 
+- Fixed the progress spinner leaking into piped output. It now only animates
+  when stderr is a terminal.
+
 1.15.0 - 2025/10/02
 ===================
 
